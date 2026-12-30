@@ -103,6 +103,8 @@
   "stock.desc": "Description",
   "stock.qty": "Quantity, kg",
   "stock.since": "Since",
+  "stock.by_owner": "Stock by owner",
+  "stock.total": "Total",
   "common.none": "Nothing here yet",
   "tariff.parking_day": "TIR parking",
   "tariff.weighbridge": "Weighbridge",

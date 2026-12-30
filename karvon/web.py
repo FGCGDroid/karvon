@@ -330,7 +330,8 @@ def yard_park(
 @pages.get("/stock", response_class=HTMLResponse)
 def stock_page(request: Request, db: DB):
     lots = list(db.scalars(select(StockLot).where(StockLot.quantity_kg > 0)))
-    return render(request, "stock.html", lots=lots)
+    totals, total_kg = services.stock_totals_by_owner(db)
+    return render(request, "stock.html", lots=lots, totals=totals, total_kg=total_kg)
 
 
 @pages.get("/reports", response_class=HTMLResponse)

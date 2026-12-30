@@ -103,6 +103,8 @@
   "stock.desc": "Açıklama",
   "stock.qty": "Miktar (kg)",
   "stock.since": "Depoya giriş tarihi",
+  "stock.by_owner": "Yük sahibine göre stok",
+  "stock.total": "Toplam",
   "common.none": "Henüz kayıt yok",
   "tariff.parking_day": "Tır park ücreti",
   "tariff.weighbridge": "Kantar",

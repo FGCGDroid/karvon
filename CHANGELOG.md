@@ -6,6 +6,8 @@ All notable changes to Karvon. Dates are UTC.
 
 ### Added
 
+- **Stock by owner.** The warehouse page sums the kilograms still in stock
+  per cargo owner, with a grand total, above the lot table.
 - **Telegram notifications.** With `KARVON_TELEGRAM_TOKEN` and
   `KARVON_TELEGRAM_CHATS` (`role:chat_id` pairs), Karvon tells customs, the yard,
   the warehouse, the accountant and the gate operator in their own chats when a

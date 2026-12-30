@@ -595,6 +595,18 @@ STOCK_CSV_COLUMNS = [
 ]
 
 
+def stock_totals_by_owner(session: Session) -> tuple[list[tuple[str, Decimal]], Decimal]:
+    """Return kilograms in stock per cargo owner and their grand total."""
+    rows = session.execute(
+        select(StockLot.owner, func.sum(StockLot.quantity_kg))
+        .where(StockLot.quantity_kg > 0)
+        .group_by(StockLot.owner)
+        .order_by(StockLot.owner)
+    ).all()
+    totals = [(owner, quantity) for owner, quantity in rows]
+    return totals, sum((quantity for _, quantity in totals), Decimal("0.00"))
+
+
 def export_stock_csv(session: Session) -> str:
     """One CSV row per lot still in the warehouse, for stocktaking in Excel.
 

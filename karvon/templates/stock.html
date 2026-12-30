@@ -2,6 +2,18 @@
 {% block content %}
 <h2>{{ t("stock.title") }}</h2>
 <p><a href="/api/v1/stock.csv">{{ t("dash.download_csv") }}</a></p>
+{% if totals %}
+<h3>{{ t("stock.by_owner") }}</h3>
+<table>
+  <thead><tr><th>{{ t("stock.owner") }}</th><th>{{ t("stock.qty") }}</th></tr></thead>
+  <tbody>
+  {% for owner, quantity in totals %}
+  <tr><td>{{ owner }}</td><td>{{ quantity }}</td></tr>
+  {% endfor %}
+  </tbody>
+  <tfoot><tr><th>{{ t("stock.total") }}</th><th>{{ total_kg }}</th></tr></tfoot>
+</table>
+{% endif %}
 {% if lots %}
 <table>
   <thead><tr><th>{{ t("stock.lot") }}</th><th>{{ t("stock.owner") }}</th><th>{{ t("stock.desc") }}</th>

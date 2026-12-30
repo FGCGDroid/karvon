@@ -103,6 +103,8 @@
   "stock.desc": "Tavsif",
   "stock.qty": "Miqdor, kg",
   "stock.since": "Sana",
+  "stock.by_owner": "Egasi boʻyicha qoldiqlar",
+  "stock.total": "Jami",
   "common.none": "Hozircha boʻsh",
   "tariff.parking_day": "TIR turargohi",
   "tariff.weighbridge": "Tarozi",

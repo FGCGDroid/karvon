@@ -90,6 +90,29 @@ def test_dashboard_search(demo_client):
     assert "No vehicles on site match" in page
 
 
+def test_stock_summary_by_owner(client):
+    from decimal import Decimal
+
+    from karvon.models import StockLot
+
+    with client.app.state.sessionmaker() as s, s.begin():
+        s.add_all(
+            [
+                StockLot(owner="Alpha Trans", description="a", quantity_kg=Decimal("120.50")),
+                StockLot(owner="Beta Logistics", description="b", quantity_kg=Decimal("80.25")),
+                StockLot(owner="Alpha Trans", description="c", quantity_kg=Decimal("19.75")),
+                StockLot(owner="Empty Owner", description="d", quantity_kg=Decimal("0")),
+            ]
+        )
+
+    page = client.get("/stock?lang=en").text
+    assert "Stock by owner" in page
+    assert "Alpha Trans" in page and "Beta Logistics" in page
+    assert "Empty Owner" not in page
+    assert "140.25" in page  # 120.50 + 19.75
+    assert "220.50" in page  # grand total
+
+
 def test_exit_pass(client):
     r = client.post(
         "/api/v1/visits",
