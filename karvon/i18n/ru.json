@@ -103,6 +103,8 @@
   "stock.desc": "Описание",
   "stock.qty": "Количество, кг",
   "stock.since": "С даты",
+  "stock.by_owner": "Остатки по владельцам",
+  "stock.total": "Итого",
   "common.none": "Пока пусто",
   "tariff.parking_day": "Стоянка TIR",
   "tariff.weighbridge": "Весовая",
